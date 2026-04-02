@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ali Hassan | Portfolio Exécutif</title>
+  <meta name="description" content="Modern executive portfolio for Ali Hassan — clean, professional, and recruiter-ready." />
+  <style>
+    :root{
+      --bg:#f4f6f8;
+      --surface:#ffffff;
+      --surface-2:#eef2f6;
+      --ink:#111827;
+      --muted:#5b6472;
+      --line:#d8e0e8;
+      --dark:#18212d;
+      --dark-2:#243244;
+      --accent:#4f6d8c;
+      --accent-2:#8aa1ba;
+      --success:#6a7f6a;
+      --shadow:0 18px 48px rgba(17,24,39,.08);
+      --radius-xl:22px;
+      --radius-lg:16px;
+      --radius-md:12px;
+      --max:1260px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter, "Segoe UI", system-ui, sans-serif;
+      color:var(--ink);
+      background:
+        linear-gradient(180deg, #f7f9fb 0%, #f4f6f8 42%, #edf1f5 100%);
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      background:
+        linear-gradient(rgba(17,24,39,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(17,24,39,.025) 1px, transparent 1px);
+      background-size:40px 40px;
+      mask-image:linear-gradient(180deg, rgba(0,0,0,.15), transparent 84%);
+    }
+
+    a{text-decoration:none;color:inherit}
+    img{display:block;max-width:100%}
+    button{font:inherit}
+
+    .container{width:min(var(--max), calc(100% - 40px)); margin:0 auto}
+
+    .glass{
+      background:var(--surface);
+      border:1px solid var(--line);
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .nav{
+      position:sticky;
+      top:0;
+      z-index:99;
+      background:rgba(247,249,251,.92);
+      backdrop-filter:blur(14px);
+      border-bottom:1px solid var(--line);
+    }
+
+    .nav-inner{
+      min-height:78px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+    }
+
+    .brand{display:flex;align-items:center;gap:14px}
+    .brand-mark{
+      width:50px;height:50px;border-radius:14px;display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--dark), var(--dark-2) 58%, var(--accent));
+      color:#fff;font-weight:800;letter-spacing:.08em;
+      box-shadow:0 12px 28px rgba(24,33,45,.18);
+    }
+
+    .brand-copy strong{
+      display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.18em;color:var(--accent);
+    }
+    .brand-copy span{
+      display:block;color:var(--muted);font-size:.94rem;margin-top:2px;
+    }
+
+    .nav-links{
+      display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;
+    }
+    .nav-links a{
+      padding:10px 14px;border-radius:999px;color:#475163;transition:.22s ease;font-size:.92rem;
+      border:1px solid transparent;
+    }
+    .nav-links a:hover{
+      background:var(--surface);border-color:var(--line);transform:translateY(-2px);color:#111827;
+    }
+
+    .hero{padding:34px 0 18px}
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.08fr .92fr;
+      gap:22px;
+      align-items:stretch;
+    }
+
+    .hero-copy{
+      padding:46px;
+      border-radius:var(--radius-xl);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.98), rgba(247,250,252,.96));
+      border-left:6px solid var(--accent);
+    }
+
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border-radius:999px;
+      background:#edf3f8;color:var(--accent);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800;
+      margin-bottom:22px;border:1px solid #d7e2ec;
+    }
+    .eyebrow::before{
+      content:"";width:9px;height:9px;border-radius:999px;background:var(--accent);
+    }
+
+    h1,h2,h3,h4{margin:0;line-height:1.02}
+    h1{
+      font-family:Inter, "Segoe UI", system-ui, sans-serif;
+      font-size:clamp(2.9rem,5vw,5.1rem);
+      font-weight:800;
+      letter-spacing:-.07em;
+      margin-bottom:18px;
+      max-width:10ch;
+      color:var(--dark);
+    }
+
+    .gradient{
+      color:inherit;
+      background:none;
+      -webkit-background-clip:initial;
+      background-clip:initial;
+    }
+
+    .hero-copy > p{
+      font-size:1.04rem;
+      color:#5b6472;
+      max-width:60ch;
+      margin:0 0 26px;
+      line-height:1.78;
+    }
+
+    .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+    .btn{
+      min-height:52px;padding:0 18px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;
+      gap:10px;border:1px solid transparent;font-weight:700;cursor:pointer;transition:.22s ease;
+    }
+    .btn:hover{transform:translateY(-3px)}
+    .btn-primary{
+      background:var(--dark);
+      color:#fff;
+      box-shadow:0 14px 34px rgba(24,33,45,.16);
+    }
+    .btn-primary:hover{background:#111927}
+    .btn-secondary{
+      background:var(--surface);
+      color:#243041;
+      border-color:var(--line);
+    }
+    .btn-secondary:hover{
+      background:var(--surface-2);
+      box-shadow:0 14px 34px rgba(79,109,140,.10);
+    }
+
+    .metrics{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:12px;
+    }
+    .metric{
+      border-radius:14px;
+      padding:16px 16px 18px;
+      background:var(--surface);
+      border:1px solid var(--line);
+      box-shadow:0 10px 22px rgba(17,24,39,.04);
+    }
+    .metric small{
+      display:block;
+      color:var(--accent);
+      font-size:.72rem;
+      text-transform:uppercase;
+      letter-spacing:.14em;
+      margin-bottom:8px;
+      font-weight:800;
+    }
+
+    .hero-visual{
+      padding:14px;
+      border-radius:var(--radius-xl);
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+      background:linear-gradient(180deg,#f8fafc 0%, #eef2f6 100%);
+    }
+    .portrait{
+      min-height:620px;
+      border-radius:18px;
+      overflow:hidden;
+      position:relative;
+      border:1px solid var(--line);
+      background:
+        linear-gradient(180deg, rgba(24,33,45,.04), rgba(24,33,45,.16)),
+        url('Ali.png') center top/cover no-repeat;
+    }
+    .portrait::after{
+      content:"Executive · Modern · Recruiter-Ready";
+      position:absolute;
+      left:16px; bottom:16px;
+      padding:10px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,.92);
+      color:#233244;
+      border:1px solid var(--line);
+      font-size:.74rem;
+      text-transform:uppercase;
+      letter-spacing:.12em;
+      font-weight:800;
+    }
+
+    .aside{
+      border-radius:16px;
+      padding:22px;
+      background:linear-gradient(135deg, var(--dark) 0%, var(--dark-2) 100%);
+      color:#eef3f7;
+    }
+    .aside small{
+      display:block;
+      color:#a9bfd4;
+      text-transform:uppercase;
+      letter-spacing:.14em;
+      font-size:.76rem;
+      margin-bottom:10px;
+      font-weight:800;
+    }
+
+    section{padding:18px 0 32px}
+
+    .section-head{
+      display:grid;
+      grid-template-columns:220px 1fr;
+      gap:24px;
+      align-items:start;
+      margin-bottom:24px;
+      padding-top:4px;
+    }
+    .section-head::before{
+      content:"";
+      grid-column:1/-1;
+      height:1px;
+      background:linear-gradient(90deg, var(--accent) 0 180px, var(--line) 180px 100%);
+      order:-1;
+      margin-bottom:16px;
+    }
+    .section-head h2{
+      font-family:Inter, "Segoe UI", system-ui, sans-serif;
+      font-size:clamp(2rem,3vw,2.8rem);
+      font-weight:800;
+      letter-spacing:-.06em;
+      margin-bottom:8px;
+      color:var(--dark);
+    }
+    .section-head p{
+      margin:0;
+      color:var(--muted);
+      max-width:74ch;
+      line-height:1.75;
+    }
+    .section-label{
+      font-size:.78rem;
+      text-transform:uppercase;
+      letter-spacing:.16em;
+      color:var(--accent);
+      font-weight:800;
+      padding-top:12px;
+    }
+
+    .about-grid,.experience-grid,.showcase-grid,.qual-grid,.docs-grid,.contact-grid,.video-grid{
+      display:grid;gap:22px;
+    }
+    .about-grid{grid-template-columns:1.06fr .94fr}
+    .experience-grid{grid-template-columns:repeat(2,1fr)}
+    .showcase-grid{grid-template-columns:1fr .88fr}
+    .qual-grid{grid-template-columns:repeat(3,1fr)}
+    .docs-grid{grid-template-columns:repeat(2,1fr)}
+    .contact-grid{grid-template-columns:1.06fr .94fr}
+    .video-grid{grid-template-columns:1.08fr .92fr}
+
+    .panel{border-radius:18px;padding:30px}
+    .lead{font-size:1.06rem;color:#4d5663;line-height:1.82}
+    .feature-list{display:grid;gap:14px;margin-top:22px}
+    .feature{
+      display:flex;gap:14px;padding:18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);
+    }
+    .feature-dot{
+      width:11px;height:11px;flex:0 0 11px;margin-top:8px;border-radius:999px;background:var(--accent);
+    }
+
+    .quote-box{
+      border-radius:18px;
+      padding:32px;
+      min-height:100%;
+      background:linear-gradient(135deg, var(--dark) 0%, #314255 100%);
+      color:#fff;
+      position:relative;
+      overflow:hidden;
+      box-shadow:0 22px 54px rgba(24,33,45,.18);
+    }
+    .quote-box::before{
+      content:"";
+      position:absolute;
+      inset:auto -40px -40px auto;
+      width:170px;height:170px;border-radius:50%;
+      background:radial-gradient(circle, rgba(138,161,186,.24), transparent 70%);
+    }
+    .quote{
+      font-family:Inter, "Segoe UI", system-ui, sans-serif;
+      font-size:1.34rem;
+      font-weight:700;
+      line-height:1.5;
+      margin-bottom:18px;
+      letter-spacing:-.02em;
+    }
+    .tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+    .tag{
+      padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.12);color:#eef3f7;font-size:.88rem;
+    }
+
+    .timeline{display:grid;gap:14px}
+    .item{
+      padding:22px;border-radius:16px;background:var(--surface);border:1px solid var(--line);transition:.22s ease;
+    }
+    .item:hover,.qual-card:hover,.doc-card:hover,.show-main:hover,.show-secondary:hover{
+      transform:translateY(-5px);
+      box-shadow:0 18px 44px rgba(17,24,39,.08);
+    }
+    .item time{
+      display:inline-block;margin-bottom:10px;color:var(--accent);text-transform:uppercase;letter-spacing:.12em;font-size:.74rem;font-weight:800;
+    }
+    .item h3{font-size:1.1rem;margin-bottom:8px;color:var(--dark)}
+    .item p{margin:0;color:var(--muted);line-height:1.72}
+
+    .video-frame{
+      border-radius:18px;
+      padding:16px;
+      background:var(--surface);
+      border:1px solid var(--line);
+      box-shadow:var(--shadow);
+    }
+    .video-shell{
+      aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#0f1520;position:relative;
+    }
+    .video-shell video{width:100%;height:100%;display:block;object-fit:cover}
+    .video-copy{
+      border-radius:18px;
+      padding:34px;
+      background:linear-gradient(180deg,#ffffff 0%, #f3f6f9 100%);
+      border:1px solid var(--line);
+      box-shadow:var(--shadow);
+    }
+
+    .show-main,.show-secondary{
+      position:relative;overflow:hidden;border-radius:18px;min-height:280px;border:1px solid var(--line);box-shadow:var(--shadow);transition:.22s ease;
+    }
+    .show-main{
+      min-height:580px;
+      background:
+        linear-gradient(180deg, rgba(17,24,39,.10), rgba(17,24,39,.46)),
+        url('3.png') center center/cover no-repeat;
+    }
+    .show-main::before{
+      content:"Professionelle Prsenz";
+      position:absolute;top:18px;left:18px;padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.92);
+      color:#223140;font-size:.74rem;text-transform:uppercase;letter-spacing:.12em;border:1px solid var(--line);font-weight:800;
+    }
+    .show-copy{
+      position:absolute; inset:auto 18px 18px 18px; background:rgba(255,255,255,.9);
+      border-radius:14px; padding:18px; border:1px solid var(--line);
+    }
+    .show-copy p{margin:8px 0 0;color:#59616b;line-height:1.72}
+    .show-stack{display:grid;gap:18px}
+    .show-secondary{
+      min-height:281px;
+      background:
+        linear-gradient(180deg, rgba(17,24,39,.12), rgba(17,24,39,.42)),
+        url('2.png') center center/cover no-repeat;
+    }
+    .show-secondary:nth-child(2){
+      background:
+        linear-gradient(180deg, rgba(17,24,39,.12), rgba(17,24,39,.42)),
+        url('1.png') center center/cover no-repeat;
+    }
+    .show-secondary span{
+      position:absolute;left:18px;bottom:18px;padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.92);
+      color:#223140;border:1px solid var(--line);font-weight:800;
+    }
+
+    .value-band{
+      border-radius:18px;
+      padding:40px;
+      background:linear-gradient(135deg,#15202c 0%, #2e4156 62%, #5c7692 100%);
+      color:#fff;
+      box-shadow:0 28px 70px rgba(24,33,45,.18);
+      position:relative;
+      overflow:hidden;
+    }
+    .value-band::before{
+      content:"";
+      position:absolute;
+      inset:auto -40px -40px auto;
+      width:220px;
+      height:220px;
+      border-radius:50%;
+      background:radial-gradient(circle, rgba(255,255,255,.16), transparent 70%);
+    }
+    .value-band small{
+      display:block;
+      color:#d5dfeb;
+      text-transform:uppercase;
+      letter-spacing:.14em;
+      font-size:.76rem;
+      margin-bottom:12px;
+      position:relative;z-index:1;
+      font-weight:800;
+    }
+    .value-band h2{
+      font-family:Inter, "Segoe UI", system-ui, sans-serif;
+      font-size:clamp(2.1rem,3.7vw,3.7rem);
+      font-weight:800;
+      letter-spacing:-.07em;
+      margin-bottom:14px;
+      position:relative;z-index:1;
+      max-width:12ch;
+    }
+    .value-band p{
+      max-width:70ch;
+      color:rgba(255,255,255,.86);
+      margin:0;
+      position:relative;z-index:1;
+      font-size:1.03rem;
+      line-height:1.82;
+    }
+
+    .qual-card,.doc-card{
+      border-radius:18px;padding:30px;transition:.22s ease;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);
+    }
+    .qual-card small,.doc-card small{
+      display:block;color:var(--accent);text-transform:uppercase;letter-spacing:.12em;margin-bottom:10px;font-size:.74rem;font-weight:800;
+    }
+    .qual-card strong{display:block;font-size:1.08rem;margin-bottom:10px;color:var(--dark)}
+    .qual-card p,.doc-card p{margin:0;color:var(--muted);line-height:1.76}
+    .doc-card h3{
+      font-family:Inter, "Segoe UI", system-ui, sans-serif;
+      font-size:1.42rem;
+      font-weight:800;
+      letter-spacing:-.04em;
+      margin-bottom:8px;
+      color:var(--dark);
+    }
+    .doc-card p{margin:0 0 18px}
+
+    .preview{
+      position:relative;min-height:390px;border-radius:14px;overflow:hidden;border:1px solid var(--line);
+      background:linear-gradient(180deg, #ffffff 0%, #f7f9fb 100%);
+    }
+    .preview iframe{
+      width:100%;height:390px;border:0;display:block;pointer-events:none;background:#fff;
+    }
+    .preview-badge{
+      position:absolute;right:14px;bottom:14px;padding:8px 12px;border-radius:999px;background:rgba(24,33,45,.92);color:#fff;
+      font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;font-weight:800;
+    }
+    .doc-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+
+    .contact-panel,.contact-side{
+      border-radius:18px;padding:34px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);
+    }
+    .contact-panel h2{
+      font-family:Inter, "Segoe UI", system-ui, sans-serif;
+      font-size:clamp(2.1rem,3.4vw,3.4rem);
+      font-weight:800;
+      letter-spacing:-.07em;
+      margin-bottom:12px;
+      color:var(--dark);
+      max-width:13ch;
+    }
+    .contact-panel p,.contact-side p{margin:0 0 18px;color:var(--muted);line-height:1.8}
+    .contact-list{display:grid;gap:12px;margin-top:18px}
+    .contact-list a,.contact-list div{
+      padding:15px 18px;border-radius:12px;background:#fff;border:1px solid var(--line);color:#33404d;
+    }
+
+    footer{
+      padding:46px 0 60px;text-align:center;color:#7e8895;font-size:.95rem;
+    }
+
+    .modal{
+      position:fixed; inset:0; display:none; align-items:center; justify-content:center; padding:24px;
+      background:rgba(14,18,22,.62); backdrop-filter:blur(16px); z-index:220;
+    }
+    .modal.open{display:flex}
+    .modal-card{
+      width:min(1120px,100%); height:min(90vh,900px); border-radius:16px; overflow:hidden; background:#fff;
+      box-shadow:0 40px 100px rgba(20,24,31,.28); display:grid; grid-template-rows:auto 1fr;
+    }
+    .modal-head{
+      display:flex; align-items:center; justify-content:space-between; gap:16px; padding:18px 22px;
+      border-bottom:1px solid var(--line); background:#f7f9fb;
+    }
+    .modal-head h3{
+      font-family:Inter, "Segoe UI", system-ui, sans-serif;font-size:1.14rem;font-weight:800;color:#131923;margin:0;
+    }
+    .modal-close{
+      width:44px;height:44px;border-radius:12px;border:0;background:var(--dark);color:#fff;cursor:pointer;font-size:1.15rem;
+    }
+    .modal iframe{width:100%;height:100%;border:0;background:#fff}
+
+    .fade-up{opacity:0;transform:translateY(24px);transition:opacity .75s ease, transform .75s ease}
+    .fade-up.visible{opacity:1;transform:translateY(0)}
+
+    @media (max-width:1100px){
+      .hero-grid,.about-grid,.experience-grid,.showcase-grid,.qual-grid,.docs-grid,.contact-grid,.video-grid,.metrics,.section-head{
+        grid-template-columns:1fr;
+      }
+      h1{max-width:none}
+      .section-label{padding-top:0}
+      .section-head::before{background:var(--line)}
+    }
+    @media (max-width:760px){
+      .container{width:min(var(--max), calc(100% - 24px))}
+      .nav-inner{flex-direction:column;align-items:flex-start;padding:14px 0}
+      .hero-copy,.hero-visual,.panel,.quote-box,.video-copy,.contact-panel,.contact-side,.doc-card,.qual-card,.value-band{padding:24px}
+      .portrait{min-height:420px}
+      .preview,.preview iframe{min-height:300px;height:300px}
+      .modal{padding:12px}
+      .modal-card{height:min(92vh,900px)}
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="brand-mark">AH</div>
+        <div class="brand-copy">
+          <strong>Portfolio Exécutif</strong>
+          <span>Business · Opérations · Marketing · Opportunités internationales</span>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a href="#about">Profil</a>
+        <a href="#video">Vidéo de motivation</a>
+        <a href="#experience">Expérience</a>
+        <a href="#showcase">Présence</a>
+        <a href="#qualifications">Compétences clés</a>
+        <a href="#documents">Documents</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy glass fade-up" style="transition-delay:.02s">
+        <span class="eyebrow">Executive Modern</span>
+        <h1><span class="gradient">Je génère des résultats mesurables,<br> et non de simples tâches exécutées.</span></h1>
+        <p>
+          Même structure que l’original — mais avec une identité entièrement optimisée :
+plus claire, plus impactante et alignée avec une présentation exécutive moderne,
+bien au-delà d’un simple portfolio classique.
+        </p>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#documents">Voir les documents</a>
+          <button class="btn btn-secondary open-modal" data-title="Ali Hassan — CV" data-file="Ali cv.pdf">CV im Popup</button>
+          <button class="btn btn-secondary open-modal" data-title="Ali Hassan — Cover Letter" data-file="cover_letter_german.pdf">Cover Letter im Popup</button>
+        </div>
+
+        <div class="metrics">
+          <div class="metric">
+            <small>Localisation</small>
+            <strong>Maroc</strong>
+          </div>
+          <div class="metric">
+            <small>Marché cible</small>
+            <strong>Allemagne & International</strong>
+          </div>
+          <div class="metric">
+            <small>Profil</small>
+            <strong>Structure · Impact · Fiabilité</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual glass fade-up" style="transition-delay:.10s">
+        <div class="portrait"></div>
+        <div class="aside">
+          <small>Ce qui distingue cette version</small>
+          <p>
+            Aucune surcharge visuelle, aucun effet de modèle générique, aucune complexité inutile.
+Cette version privilégie la clarté exécutive, une structure maîtrisée, une typographie professionnelle
+et une présentation sobre inspirant confiance.
+          </p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="container">
+      <div class="section-head fade-up" style="transition-delay:.04s">
+        <div class="section-label">Profil</div>
+        <div>
+          <h2>Même structure. Une perception totalement différente.</h2>
+          <p>
+            Cette version positionne Ali Hassan non pas comme un candidat classique avec un portfolio,
+            mais comme un professionnel à fort potentiel, polyvalent en business, marketing, administration,
+            opérations et environnements internationaux — présenté de manière à inspirer confiance plutôt que décoration.
+          </p>
+        </div>
+      </div>
+
+      <div class="about-grid">
+        <div class="panel glass fade-up" style="transition-delay:.08s">
+          <p class="lead">
+            <strong>Ali Hassan</strong> est présenté comme un professionnel motivé, fiable et adaptable with
+            présence professionnelle, avec une forte capacité d’apprentissage et un état d’esprit international.
+          </p>
+
+          <div class="feature-list">
+            <div class="feature">
+              <div class="feature-dot"></div>
+              <div>
+                <strong>Première impression renforcée</strong><br>
+                Moins de bruit visuel, plus de clarté, d’autorité et de confiance.
+              </div>
+            </div>
+            <div class="feature">
+              <div class="feature-dot"></div>
+              <div>
+                <strong>Structure orientée recruteur</strong><br>
+                Profil, Expérience, Documents et contact restent logiquement organisés et faciles à parcourir.
+              </div>
+            </div>
+            <div class="feature">
+              <div class="feature-dot"></div>
+              <div>
+                <strong>Polyvalence</strong><br>
+                Adapté aux rôles business, fonctions support, communication, marketing et équipes internationales.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="quote-box fade-up" style="transition-delay:.14s">
+          <div class="quote">
+            „Un profil solide ne se distingue pas par le bruit, mais par la clarté, la fiabilité et une présence professionnelle affirmée.“
+          </div>
+          <p style="margin:0;color:rgba(255,255,255,.84);line-height:1.8;">
+            C’est pourquoi le design privilégie la sobriété, la précision et un langage visuel maîtrisé.
+          </p>
+          <div class="tags">
+            <span class="tag">Communication</span>
+            <span class="tag">Organisation</span>
+            <span class="tag">Mobilité internationale</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="video">
+    <div class="container">
+      <div class="section-head fade-up" style="transition-delay:.04s">
+        <div class="section-label">Vidéo de motivation</div>
+        <div>
+          <h2>Une section supplémentaire — intégrée de manière professionnelle, sans surcharge inutile.</h2>
+          <p>
+            La section vidéo est conservée, mais affinée visuellement et intégrée dans une présentation exécutive.
+          </p>
+        </div>
+      </div>
+
+      <div class="video-grid">
+        <div class="video-frame fade-up" style="transition-delay:.08s">
+          <div class="video-shell">
+            <video controls poster="2.png">
+              <source src="video.mp4" type="video/mp4">
+              Votre navigateur ne prend pas en charge ce format vidéo.
+            </video>
+          </div>
+        </div>
+
+        <div class="video-copy fade-up" style="transition-delay:.14s">
+          <small style="display:block;color:var(--accent);text-transform:uppercase;letter-spacing:.12em;margin-bottom:10px;font-size:.75rem;font-weight:800;">Impact personnel</small>
+          <h3 style="font-family:Inter,'Segoe UI',system-ui,sans-serif;font-size:2rem;font-weight:800;letter-spacing:-.05em;margin-bottom:14px;color:var(--dark);">Pourquoi cette section est importante</h3>
+          <p>
+            Une vidéo de motivation apporte personnalité, présence et force de communication au profil.
+            Particulièrement dans les recrutements internationaux, cela renforce fortement l’impact personnel.
+          </p>
+          <p>
+            La vidéo est intégrée localement et présentée comme un complément professionnel, non comme un élément central.
+          </p>
+          <p style="margin-top:14px;"><strong>Adapté à des opportunités variées en Allemagne et à l’international.</strong></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="container">
+      <div class="section-head fade-up" style="transition-delay:.04s">
+        <div class="section-label">Expérience</div>
+        <div>
+          <h2>Expérience and education — clearly structured, easy to scan, and free from unnecessary distractions.</h2>
+          <p>
+            Le contenu est basé sur les documents fournis, adapté à un profil professionnel plus large.
+          </p>
+        </div>
+      </div>
+
+      <div class="experience-grid">
+        <div class="panel glass fade-up" style="transition-delay:.08s">
+          <div class="timeline">
+            <div class="item">
+              <time>Expérience pratique</time>
+              <h3>Communication, marketing et organisation</h3>
+              <p>Expérience en communication, support marketing, organisation d’événements, administration et exécution opérationnelle.</p>
+            </div>
+            <div class="item">
+              <time>Atout principal</time>
+              <h3>Fiable, adaptable et structuré</h3>
+              <p>Adapté aux postes nécessitant initiative, communication et exécution précise.</p>
+            </div>
+            <div class="item">
+              <time>Objectif professionnel</time>
+              <h3>Opportunités internationales avec potentiel d’évolution</h3>
+              <p>Positioniert fr Unternehmen, die motivierte Kandidaten mit Lernbereitschaft und présence professionnelle suchen.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel glass fade-up" style="transition-delay:.14s">
+          <div class="timeline">
+            <div class="item">
+              <time>Education</time>
+              <h3>Parcours académique et pratique</h3>
+              <p>Les éléments présentés combinent formation, expérience pratique et forte motivation pour de nouveaux environnements professionnels.</p>
+            </div>
+            <div class="item">
+              <time>Documents</time>
+              <h3>CV et lettre de motivation disponibles</h3>
+              <p>Les deux documents sont intégrés directement au site et peuvent être ouverts en popup sans quitter la page.</p>
+            </div>
+            <div class="item">
+              <time>Presentation</time>
+              <h3>Modern, klar und recruiter-ready</h3>
+              <p>Conçu pour apparaître professionnel, structuré et crédible — sans surcharge visuelle.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="value-band">
+    <div class="container">
+      <div class="value-band fade-up" style="transition-delay:.06s">
+        <small>Pourquoi j’apporte de la valeur</small>
+        <h2>Structure, exécution et présence professionnelle au service des équipes modernes.</h2>
+        <p>
+          Ce site n’est pas seulement une présentation, mais un signal clair pour les recruteurs :
+          reliable, quick to learn, confident in presentation, and ready to take responsibility in new environments.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="showcase">
+    <div class="container">
+      <div class="section-head fade-up" style="transition-delay:.04s">
+        <div class="section-label">Présence</div>
+        <div>
+          <h2>Les mêmes visuels — présentés dans un langage visuel plus précis et maîtrisé.</h2>
+          <p>
+            Les visuels restent intégrés à la structure, mais servent davantage de signaux professionnels que de décoration.
+          </p>
+        </div>
+      </div>
+
+      <div class="showcase-grid">
+        <div class="show-main fade-up" style="transition-delay:.08s">
+          <div class="show-copy">
+            <strong style="display:block;font-size:1.14rem;">Présence maîtrisée en environnement professionnel</strong>
+            <p>
+              Le langage visuel est conçu pour paraître concentré, crédible et fiable.
+            </p>
+          </div>
+        </div>
+
+        <div class="show-stack">
+          <div class="show-secondary fade-up" style="transition-delay:.12s">
+            <span>Communication et accessibilité</span>
+          </div>
+          <div class="show-secondary fade-up" style="transition-delay:.18s">
+            <span>Concentration et professionnalisme</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="qualifications">
+    <div class="container">
+      <div class="section-head fade-up" style="transition-delay:.04s">
+        <div class="section-label">Compétences clés</div>
+        <div>
+          <h2>Synthèse des points clés — présentée de manière plus claire et crédible.</h2>
+          <p>
+            Cette section résume les impressions clés que les recruteurs doivent retenir du CV, de la lettre de motivation et du profil global.
+          </p>
+        </div>
+      </div>
+
+      <div class="qual-grid">
+        <div class="qual-card fade-up" style="transition-delay:.08s">
+          <small>Style de travail</small>
+          <strong>Organisé et orienté solutions</strong>
+          <p>Style de travail structuré, adaptation rapide et exécution fiable.</p>
+        </div>
+        <div class="qual-card fade-up" style="transition-delay:.14s">
+          <small>Communication</small>
+          <strong>Professionnel et orienté travail d’équipe</strong>
+          <p>Solides compétences en communication, sens du service et ouverture à la collaboration internationale.</p>
+        </div>
+        <div class="qual-card fade-up" style="transition-delay:.20s">
+          <small>Career Focus</small>
+          <strong>Prêt pour de nouvelles opportunités</strong>
+          <p>Motivé à évoluer, à prendre des responsabilités et à créer de la valeur.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="documents">
+    <div class="container">
+      <div class="section-head fade-up" style="transition-delay:.04s">
+        <div class="section-label">Documents</div>
+        <div>
+          <h2>Les mêmes documents — présentés dans un système plus clair et orienté exécutif.</h2>
+          <p>
+            Aperçu intégré de haute qualité avec popup — sans nouveaux onglets, pour une expérience plus professionnelle.
+          </p>
+        </div>
+      </div>
+
+      <div class="docs-grid">
+        <article class="doc-card fade-up" style="transition-delay:.08s">
+          <small>CV</small>
+          <h3>Ali Hassan — Aperçu</h3>
+          <p>Aperçu intégré rapide avec une ouverture élégante en popup directement dans le site.</p>
+          <div class="preview">
+            <iframe src="Ali cv.pdf#view=FitH"></iframe>
+            <div class="preview-badge">Aperçu</div>
+          </div>
+          <div class="doc-actions">
+            <button class="btn btn-primary open-modal" data-title="Ali Hassan — CV" data-file="Ali cv.pdf">Ouvrir</button>
+            <a class="btn btn-secondary" href="Ali cv.pdf" download>Télécharger</a>
+          </div>
+        </article>
+
+        <article class="doc-card fade-up" style="transition-delay:.14s">
+          <small>Cover Letter</small>
+          <h3>Ali Hassan — Aperçu</h3>
+          <p>La lettre de motivation est également intégrée et peut être ouverte sans quitter la page.</p>
+          <div class="preview">
+            <iframe src="cover_letter_german.pdf#view=FitH"></iframe>
+            <div class="preview-badge">Aperçu</div>
+          </div>
+          <div class="doc-actions">
+            <button class="btn btn-primary open-modal" data-title="Ali Hassan — Cover Letter" data-file="cover_letter_german.pdf">Ouvrir</button>
+            <a class="btn btn-secondary" href="cover_letter_german.pdf" download>Télécharger</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-panel fade-up" style="transition-delay:.08s">
+          <h2>Une présence qui ressemble davantage à une présentation professionnelle qu’à un simple portfolio.</h2>
+          <p>
+            Au lieu de simplement afficher des informations, cette version guide les recruteurs à travers le profil, la présence, les documents et le contact.
+            Cela crée une perception plus calme et plus crédible.
+          </p>
+          <div class="cta-row" style="margin-bottom:0;">
+            <a class="btn btn-primary" href="mailto:ali.hassan@email.com">Contacter par email</a>
+            <a class="btn btn-secondary" href="#documents">Consulter les documents</a>
+          </div>
+        </div>
+
+        <div class="contact-side fade-up" style="transition-delay:.14s">
+          <h3 style="font-family:Inter,'Segoe UI',system-ui,sans-serif;font-size:1.9rem;font-weight:800;letter-spacing:-.05em;margin-bottom:12px;color:var(--dark);">Contact direct</h3>
+          <p>Un portfolio polyvalent pour des opportunités en Allemagne et à l’international.</p>
+          <div class="contact-list">
+            <a href="mailto:ali.hassan@email.com">ali.hassan@email.com</a>
+            <a href="tel:+212600000000">+212 600 000 000</a>
+            <div>Casablanca, Maroc</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Portfolio exécutif — la même structure, avec une identité visuelle plus claire et raffinée.
+  </footer>
+
+  <div class="modal" id="pdfModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalTitle">Aperçu du document</h3>
+        <button class="modal-close" id="closeModal" aria-label="Fermer">×</button>
+      </div>
+      <iframe id="modalFrame" src=""></iframe>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('pdfModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalFrame = document.getElementById('modalFrame');
+    const closeModal = document.getElementById('closeModal');
+
+    document.querySelectorAll('.open-modal').forEach(button => {
+      button.addEventListener('click', () => {
+        modalTitle.textContent = button.dataset.title || 'Aperçu du document';
+        modalFrame.src = button.dataset.file + '#view=FitH';
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    function shutModal() {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      modalFrame.src = '';
+      document.body.style.overflow = '';
+    }
+
+    closeModal.addEventListener('click', shutModal);
+    modal.addEventListener('click', e => {
+      if (e.target === modal) shutModal();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && modal.classList.contains('open')) shutModal();
+    });
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: .12 });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
